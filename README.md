@@ -1,0 +1,39 @@
+# YGOPro Star · 星海猜拳增强版
+
+A Windows desktop UI fork of [MyCard YGOPro](https://github.com/mycard/ygopro). Independent project, based on the December 20, 2026 client revision.
+
+**[下载完整客户端源码包](ygopro-star-source.zip)** · [校验值](SHA256SUMS) · [GPL v2](LICENSE)
+
+## 看什么
+
+- **星海界面**　大厅、房间、单人模式与录像列表沿用同一套视觉设计，牌桌保持深色。启动过场尊重系统动画偏好。核心布局见 [night_pages.h](night_pages.h)。
+- **对局工作台**　保留组卡工作台、录像搜索与回合定位、连锁默认选项和低时限提醒。完整实现位于压缩包的 gframe 目录。
+- **猜拳与先后攻**　自动猜拳和自动选先后攻可以分别开关。手动操作优先。首投与平局重投分别建模，只在观察结果后更新。详见 [自适应模型](auto_rps_adaptive.h)。
+- **独立基准测试**　模拟固定、轮换、交替、偏置和均匀随机等七类对手。均匀随机组 v4 在 12,000 次模拟中获胜 6,029 次（50.24%）。此结果仅描述模拟环境，不代表线上胜率。使用任何自动功能前请核对所在平台及赛事规则。
+
+## 最快验证
+
+在 Visual Studio 2022 的 x64 Native Tools 命令提示符里，进入解压后的 tests 目录。也可仅下载仓库根目录下 bench.cpp 和两个 auto_rps 头文件到同一目录。
+
+```bat
+cl /nologo /EHsc /std:c++17 /utf-8 /O2 /MT bench.cpp
+bench.exe
+```
+
+## 完整工程
+
+1. 解压 ygopro-star-source.zip 到较短的本地路径。使用 Visual Studio 2022 C++ v143 和 Windows SDK 10.0.26100.0。
+2. 从 [Microsoft.Web.WebView2 官方 NuGet 包](https://www.nuget.org/packages/Microsoft.Web.WebView2) 取得 SDK，解压到工程根目录 deps/webview2，使 build/native/include/WebView2.h 和 build/native/x64/WebView2LoaderStatic.lib 位于该目录下。
+3. 使用 VS 开发者命令提示符执行以下命令。保留随包提供的工程文件，避免重新生成时丢失自定义参数。
+
+```bat
+msbuild build\YGOPro.sln /m:1 /p:Configuration=Release /p:Platform=x64
+```
+
+4. 在个人合法取得的兼容运行资源副本中启动生成的客户端，工作目录应包含 cards.cdb、script、字体、贴图及必要配置。资源路径已改为相对路径。旧版可选 WebView2 页面与本地匹配服务不随包分发。
+
+## 范围与来源
+
+本包包含客户端 C++ 源码、ocgcore、引擎依赖源码、VS 解决方案、星海背景和离线测试。没有打包个人安装目录、游戏卡图卡库、卡组、录像、账号、缓存、对战日志、预编译程序和 Git 历史。运行后生成的文件可能包含个人数据，请勿直接公开运行目录。
+
+上游说明见压缩包 UPSTREAM.md，主项目许可证见 LICENSE，各依赖保留各自许可。非官方社区项目，与游戏发行方无隶属关系。
