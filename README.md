@@ -32,6 +32,15 @@ msbuild build\YGOPro.sln /m:1 /p:Configuration=Release /p:Platform=x64
 
 4. 在个人合法取得的兼容运行资源副本中启动生成的客户端，工作目录应包含 cards.cdb、script、字体、贴图及必要配置。资源路径已改为相对路径。旧版可选 WebView2 页面与本地匹配服务不随包分发。
 
+### 本次构建验证
+
+本地从源码编译了 10 个依赖库和 25 个客户端编译单元。若 MSBuild 在最后一步报 LNK1101（MSPDB140.DLL 版本不匹配），可在 VS 2022 x64 Native Tools 命令提示符中，从工程根目录使用同一套 MSVC 的链接器直接生成程序。以下方式不生成调试符号。本次验证到链接成功为止，未进行联网实战。
+
+```bat
+set "LIB=%CD%\deps\webview2\build\native\x64;%CD%\bin\release\x64;%LIB%"
+link /NOLOGO /LTCG /DEBUG:NONE /OUT:Star.exe /SUBSYSTEM:WINDOWS /MACHINE:X64 /OPT:REF /OPT:ICF obj\x64\Release\YGOPro\*.obj obj\x64\Release\YGOPro\ygopro.res event.lib freetype.lib irrlicht.lib jpeg.lib lua.lib lzma.lib ocgcore.lib png.lib sqlite.lib zlib.lib ws2_32.lib iphlpapi.lib winmm.lib winhttp.lib opengl32.lib glu32.lib imm32.lib version.lib ole32.lib oleaut32.lib uuid.lib gdi32.lib user32.lib advapi32.lib shell32.lib comdlg32.lib
+```
+
 ## 范围与来源
 
 本包包含客户端 C++ 源码、ocgcore、引擎依赖源码、VS 解决方案、星海背景和离线测试。没有打包个人安装目录、游戏卡图卡库、卡组、录像、账号、缓存、对战日志、预编译程序和 Git 历史。运行后生成的文件可能包含个人数据，请勿直接公开运行目录。
