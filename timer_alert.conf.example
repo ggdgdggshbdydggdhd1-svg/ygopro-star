@@ -1,0 +1,6 @@
+alert_at = 30
+banner = 1
+voice = 0
+speak_every = 5
+typewriter_ms = 45
+volume = 75
